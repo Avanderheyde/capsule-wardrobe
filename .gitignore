@@ -1,0 +1,7 @@
+# Never commit a real person's wardrobe: measurements and photos are private.
+wardrobe/
+my-wardrobe/
+inbox/
+__pycache__/
+.venv/
+.DS_Store

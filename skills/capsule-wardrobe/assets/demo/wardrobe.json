@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "person": {
+    "name": "Demo",
+    "units": "in",
+    "priority": "fit",
+    "notes": "Business-casual office, runs warm."
+  },
+  "style": {
+    "description": "Clean and simple. Mostly dark colours with something light. Nothing too tight.",
+    "references": [
+      {
+        "name": "@example_creator",
+        "url": "https://example.com/post/1",
+        "why": "how the trousers sit"
+      }
+    ],
+    "rounds": [
+      {
+        "id": "r1",
+        "title": "Round 1 · broad directions",
+        "intro": "React fast. 👍 🤷 👎, a note only if one thing bugs you.",
+        "boards": [
+          {
+            "id": "r1-01",
+            "title": "Black and cream",
+            "img": "img/board-r1-01.svg",
+            "pieces": [
+              "black tee",
+              "cream knit on the shoulders",
+              "cream trousers",
+              "brown loafers"
+            ],
+            "source": "demo",
+            "tags": [
+              "contrast",
+              "solid",
+              "minimal"
+            ]
+          },
+          {
+            "id": "r1-02",
+            "title": "All navy",
+            "img": "img/board-r1-02.svg",
+            "pieces": [
+              "navy tee",
+              "navy coat",
+              "dark jeans",
+              "white sneakers"
+            ],
+            "source": "demo",
+            "tags": [
+              "tonal",
+              "solid"
+            ]
+          },
+          {
+            "id": "r1-03",
+            "title": "Workwear olive",
+            "img": "img/board-r1-03.svg",
+            "pieces": [
+              "white tee",
+              "olive chore coat",
+              "dark jeans",
+              "brown boots"
+            ],
+            "source": "demo",
+            "tags": [
+              "workwear",
+              "earth tones"
+            ]
+          },
+          {
+            "id": "r1-04",
+            "title": "Grey on grey",
+            "img": "img/board-r1-04.svg",
+            "pieces": [
+              "grey hoodie",
+              "light grey tee",
+              "grey trousers",
+              "white sneakers"
+            ],
+            "source": "demo",
+            "tags": [
+              "tonal",
+              "athleisure",
+              "pale"
+            ]
+          }
+        ]
+      }
+    ],
+    "votes": {
+      "r1-01": "up",
+      "r1-02": "up",
+      "r1-03": "meh",
+      "r1-04": "down"
+    },
+    "vote_notes": {
+      "r1-04": "too washed out"
+    },
+    "profile": {
+      "summary": "Clean, solid pieces with strong light-dark contrast. Relaxed but not baggy. One layer, rarely two.",
+      "likes": [
+        "black + cream",
+        "navy tonal",
+        "loafers"
+      ],
+      "avoid": [
+        "pale grey together",
+        "busy patterns"
+      ],
+      "confirmed": true
+    }
+  },
+  "measurements": {
+    "body": {
+      "height": "5'11\"",
+      "weight": "175 lb",
+      "shoe": "11"
+    },
+    "top": {
+      "garment": "Everyday heavyweight tee, L",
+      "size": "L",
+      "chest": "22",
+      "length": "28.5",
+      "shoulder": "19",
+      "sleeve": "8.5"
+    },
+    "bottom": {
+      "garment": "Denim Co. straight jean 32x32",
+      "size": "32x32",
+      "waist": "16.25",
+      "rise": "11",
+      "thigh": "12",
+      "inseam": "32",
+      "opening": "8"
+    },
+    "usual": "L in tees, 32x32 jeans",
+    "fit_problems": "thighs - slim cuts are tight"
+  },
+  "size_rules": [
+    {
+      "what": "Tees",
+      "size": "L",
+      "why": "chest 22 flat; most L tees are 21.5-22.5"
+    },
+    {
+      "what": "Jeans",
+      "size": "32x32",
+      "why": "straight or relaxed; slim fails at the thigh"
+    },
+    {
+      "what": "Shoes",
+      "size": "US 11",
+      "why": "10.5 in loafers that run long"
+    }
+  ],
+  "closet": [
+    {
+      "id": "white-tee",
+      "cat": "Tops",
+      "type": "Plain tees",
+      "brand": "Everyday",
+      "name": "Heavyweight tee",
+      "color": "#F2F0EA",
+      "size": "L",
+      "status": "core",
+      "note": "",
+      "img": "img/white-tee.svg",
+      "photo": "none"
+    },
+    {
+      "id": "black-tee",
+      "cat": "Tops",
+      "type": "Plain tees",
+      "brand": "Everyday",
+      "name": "Heavyweight tee",
+      "color": "#1C1C1C",
+      "size": "L",
+      "status": "core",
+      "note": "",
+      "img": "img/black-tee.svg",
+      "photo": "none"
+    },
+    {
+      "id": "navy-ls",
+      "cat": "Tops",
+      "type": "Long-sleeve tees",
+      "brand": "Everyday",
+      "name": "Waffle long-sleeve",
+      "color": "#22304A",
+      "size": "L",
+      "status": "rotation",
+      "note": "runs warm at the office",
+      "img": "img/navy-ls.svg",
+      "photo": "none"
+    },
+    {
+      "id": "grey-hoodie",
+      "cat": "Layers",
+      "type": "Hoodies",
+      "brand": "Campus",
+      "name": "Fleece hoodie",
+      "color": "#9AA0A6",
+      "size": "XL",
+      "status": "core",
+      "note": "",
+      "img": "img/grey-hoodie.svg",
+      "photo": "none"
+    },
+    {
+      "id": "cream-knit",
+      "cat": "Layers",
+      "type": "Sweaters",
+      "brand": "Wool Co.",
+      "name": "Crew sweater",
+      "color": "#E9E1CF",
+      "size": "?",
+      "status": "rotation",
+      "note": "",
+      "img": "img/cream-knit.svg",
+      "photo": "none"
+    },
+    {
+      "id": "olive-coat",
+      "cat": "Outerwear",
+      "type": "Coats",
+      "brand": "Field",
+      "name": "Chore coat",
+      "color": "#5B6142",
+      "size": "L",
+      "status": "check",
+      "note": "sleeves a bit short",
+      "img": "img/olive-coat.svg",
+      "photo": "none"
+    },
+    {
+      "id": "dark-jeans",
+      "cat": "Bottoms",
+      "type": "Jeans",
+      "brand": "Denim Co.",
+      "name": "Straight jean",
+      "color": "#1F2A44",
+      "size": "32x32",
+      "status": "core",
+      "note": "",
+      "img": "img/dark-jeans.svg",
+      "photo": "none"
+    },
+    {
+      "id": "cream-trousers",
+      "cat": "Bottoms",
+      "type": "Chinos & trousers",
+      "brand": "Everyday",
+      "name": "Pleated trouser",
+      "color": "#E6DCC6",
+      "size": "32",
+      "status": "core",
+      "note": "",
+      "img": "img/cream-trousers.svg",
+      "photo": "none"
+    },
+    {
+      "id": "khaki-shorts",
+      "cat": "Bottoms",
+      "type": "Shorts",
+      "brand": "Everyday",
+      "name": "Chino short",
+      "color": "#C2B08A",
+      "size": "32",
+      "status": "rotation",
+      "note": "",
+      "img": "img/khaki-shorts.svg",
+      "photo": "none"
+    },
+    {
+      "id": "white-sneaker",
+      "cat": "Shoes",
+      "type": "Sneakers",
+      "brand": "Court",
+      "name": "Leather sneaker",
+      "color": "#F4F4F2",
+      "size": "11",
+      "status": "core",
+      "note": "",
+      "img": "img/white-sneaker.svg",
+      "photo": "none"
+    },
+    {
+      "id": "brown-loafer",
+      "cat": "Shoes",
+      "type": "Loafers",
+      "brand": "Cobbler",
+      "name": "Penny loafer",
+      "color": "#4A2E1E",
+      "size": "11",
+      "status": "rotation",
+      "note": "",
+      "img": "img/brown-loafer.svg",
+      "photo": "none"
+    }
+  ],
+  "outfits": [
+    {
+      "id": "o1",
+      "name": "Black and cream",
+      "line": "most days",
+      "items": [
+        "black-tee",
+        "cream-trousers",
+        "brown-loafer"
+      ],
+      "notes": [
+        {
+          "text": "cream knit over the shoulders when it's cool",
+          "source": "@example_creator"
+        }
+      ]
+    },
+    {
+      "id": "o2",
+      "name": "Dark and white",
+      "line": "office, Friday",
+      "items": [
+        "white-tee",
+        "dark-jeans",
+        "white-sneaker"
+      ],
+      "notes": [
+        {
+          "text": "one cuff, no stack",
+          "source": "agent"
+        }
+      ]
+    },
+    {
+      "id": "o3",
+      "name": "Winter black",
+      "line": "dinner, cold",
+      "items": [
+        "black-tee",
+        "wish:black-trouser",
+        "wish:navy-overcoat",
+        "brown-loafer"
+      ],
+      "notes": [
+        {
+          "text": "keep the coat open",
+          "source": "agent"
+        }
+      ]
+    }
+  ],
+  "wishlist": [
+    {
+      "id": "black-trouser",
+      "tier": 1,
+      "by": "agent",
+      "brand": "Tailor",
+      "name": "Wide black trouser",
+      "img": "img/wish-black-trouser.svg",
+      "price": "$120",
+      "url": "",
+      "size": "32",
+      "size_why": "waist 16.3 flat vs their 16.25; thigh +0.4",
+      "why": "unlocks outfits 2 and 4; replaces nothing",
+      "fabric": "100% cotton twill"
+    },
+    {
+      "id": "navy-overcoat",
+      "tier": 2,
+      "by": "you",
+      "brand": "Wool Co.",
+      "name": "Navy overcoat",
+      "img": "img/wish-navy-overcoat.svg",
+      "price": "$340",
+      "url": "",
+      "size": "L",
+      "size_why": "body chart only: L for 40-42 chest",
+      "why": "the one coat that goes over everything",
+      "fabric": "80% wool"
+    }
+  ]
+}

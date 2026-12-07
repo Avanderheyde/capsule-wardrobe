@@ -1,0 +1,9 @@
+{
+  "name": "capsule-wardrobe",
+  "version": "0.1.0",
+  "description": "Build a personal capsule wardrobe with your agent: learn your style from quick outfit votes, measure what already fits, add your closet from links and photos, then get outfits and a short wishlist sized to you.",
+  "repository": "https://github.com/Avanderheyde/capsule-wardrobe",
+  "license": "MIT",
+  "keywords": ["wardrobe", "style", "clothing", "fashion", "sizing", "capsule-wardrobe"],
+  "skills": ["./skills/capsule-wardrobe"]
+}

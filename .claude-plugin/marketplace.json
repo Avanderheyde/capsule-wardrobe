@@ -1,0 +1,14 @@
+{
+  "name": "capsule-wardrobe",
+  "owner": { "name": "Avanderheyde" },
+  "description": "The capsule-wardrobe skill as an installable plugin.",
+  "plugins": [
+    {
+      "name": "capsule-wardrobe",
+      "source": "./",
+      "description": "Learn your style, measure what fits, add your closet, get outfits and a sized wishlist.",
+      "category": "lifestyle",
+      "keywords": ["wardrobe", "style", "clothing", "sizing"]
+    }
+  ]
+}

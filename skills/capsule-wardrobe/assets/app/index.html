@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capsule Wardrobe</title>
+<style>
+:root{
+  --bg:#EDF0EE;--surface:#FFFFFF;--ink:#11252A;--muted:#5B6E70;--line:#D3DCD9;
+  --studio:#F6F6F3;--accent:#2D6A5A;--accent-ink:#FFFFFF;--chip:#DCE9E4;--warn:#B24A2A;
+  --display:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0D1517;--surface:#152124;--ink:#E7EEEC;--muted:#93A6A6;--line:#26363A;
+  --studio:#ECECE8;--accent:#7CC7B2;--accent-ink:#0D1517;--chip:#1E3532;--warn:#F08A62;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--display);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left)) 96px;display:grid;gap:64px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:750;letter-spacing:-.015em;line-height:1.05}
+h3{font-size:1rem;font-weight:650;line-height:1.25}
+p{margin:0}a{color:inherit}
+.kicker{font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:62ch}
+.sec-head{display:grid;gap:10px;margin-bottom:22px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left)));padding:10px max(16px,env(safe-area-inset-left));display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav a{font:600 .8rem var(--mono);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap;color:var(--muted)}
+nav a:hover{background:var(--chip);color:var(--ink)}
+nav a b{font-weight:500;margin-left:6px;opacity:.7}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note{font-size:.85rem;color:var(--muted)}
+.warn{color:var(--warn)}
+button,.btn{font:600 .82rem var(--display);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+button[aria-pressed="true"],.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+textarea{min-height:90px;resize:vertical}
+label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.saved{font:500 .72rem var(--mono);color:var(--accent);opacity:0;transition:opacity .3s}.saved.on{opacity:1}
+
+/* start */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;counter-reset:s}
+.step{counter-increment:s;display:grid;gap:6px;text-decoration:none}
+.step::before{content:counter(s);font:700 .8rem var(--mono);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted)}
+.step.done::before{content:"✓";background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.step.next{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.step p{font-size:.85rem;color:var(--muted)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}
+.stats div{display:grid}.stats b{font:700 1.8rem var(--mono)}.stats span{font-size:.8rem;color:var(--muted)}
+
+/* style */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.refs{display:grid;gap:8px}
+.ref{display:grid;grid-template-columns:1fr 1.4fr 1.4fr auto;gap:6px}@media(max-width:600px){.ref{grid-template-columns:1fr 1fr}}
+.profile{border-left:4px solid var(--accent)}
+.profile ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.profile li{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--chip)}
+.profile li.no{background:none;border:1px solid var(--warn);color:var(--warn)}
+.round-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.board.up{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.board.down{opacity:.55}
+.board .body{padding:10px 12px 12px;display:grid;gap:8px;align-content:start}
+.board .pieces{font-size:.8rem;color:var(--muted)}
+.vote{display:flex;gap:6px}.vote button{flex:1;font-size:1rem;padding:6px 0}
+.board input{font-size:.8rem;padding:5px 8px}
+
+/* measure */
+.measure{display:grid;grid-template-columns:minmax(240px,.9fr) 1.1fr;gap:16px;align-items:start}@media(max-width:760px){.measure{grid-template-columns:1fr}}
+.measure figure{margin:0;color:var(--ink)}.measure svg{width:100%;height:auto;display:block}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fields .wide{grid-column:1/-1}
+.howto{margin:10px 0 0;padding-left:18px;font-size:.85rem;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px}
+.rules b{display:flex;justify-content:space-between}.rules b span{font:700 1.05rem var(--mono);color:var(--accent)}
+
+/* closet */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button b{font:500 .72rem var(--mono);margin-left:6px;opacity:.65}
+.filters.sub{margin-top:-4px;padding-left:12px;border-left:2px solid var(--line)}
+.filters.sub button{font-size:.76rem;padding:5px 11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.studio{background:var(--studio);aspect-ratio:4/5;display:grid;place-items:center;color:#5B6E70;font-size:.8rem;text-align:center;padding:0}
+.studio img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.item .body{padding:10px 12px 12px;display:grid;gap:3px;align-content:start}
+.item .brand{font:500 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:50%;border:1px solid var(--line);flex:none}
+.item h3{font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font:600 .64rem var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:var(--chip)}
+.tag.check,.tag.unk{background:none;border:1px solid var(--warn);color:var(--warn)}
+.tag.retire{opacity:.6}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;display:grid;gap:10px}
+.empty ol{margin:0;padding-left:20px}
+
+/* outfits */
+.looks{display:grid;gap:18px}
+.look{display:grid;gap:10px}
+.look-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.78rem}
+.tile span{display:block;padding:6px 8px}
+.tile.new{border-color:var(--accent)}
+.tile.new span::before{content:"NEW · ";font:700 .66rem var(--mono);color:var(--accent)}
+.look ul{margin:0;padding-left:18px;font-size:.85rem;color:var(--muted)}
+
+/* wishlist */
+.tier{margin-top:26px}.tier:first-child{margin-top:0}
+.tier>h3{font:500 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.wish{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:0;overflow:hidden}
+.wish .body{padding:12px 14px 12px 0;display:grid;gap:6px;align-content:start}
+.wish .size{font-size:.85rem}.wish .size b{font-family:var(--mono);color:var(--accent)}
+.by{font:600 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:2px;border:1px solid var(--line)}
+.wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+@media(max-width:420px){.wishes{grid-template-columns:1fr}.wish{grid-template-columns:110px 1fr}}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,720px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{max-width:100%;max-height:86vh;display:block;border-radius:12px;background:var(--studio)}
+dialog figcaption{color:#fff;text-align:center;padding:8px;font-size:.85rem}
+#loadErr{max-width:640px;margin:15vh auto;padding:0 20px;display:grid;gap:12px}
+#loadErr code{font-family:var(--mono);background:var(--chip);padding:2px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="loadErr" hidden>
+  <h2>Can't load wardrobe.json</h2>
+  <p>This page reads its data from <code>wardrobe.json</code> next to it. Opened straight from disk, most browsers block that.</p>
+  <p>Ask your agent to run <code>python3 scripts/serve.py &lt;your wardrobe folder&gt;</code> and open <code>http://127.0.0.1:8765</code>, or pick the file here:</p>
+  <input type="file" id="pickFile" accept="application/json,.json">
+</div>
+<div class="wrap" id="app" hidden>
+  <header>
+    <nav id="nav"></nav>
+    <div class="sec-head" style="margin-top:28px">
+      <span class="kicker" id="who"></span>
+      <h1>Capsule<br>wardrobe</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section id="style">
+    <div class="sec-head"><span class="kicker">Step 1 · Style</span><h2>What you like</h2>
+      <p class="lede">Your words first, then quick votes on outfits. Your votes count more than your words: most people like something a little different from how they describe themselves.</p></div>
+    <div class="two">
+      <label class="card">Describe your style in your own words
+        <textarea id="desc" placeholder="e.g. clean and simple, mostly black and cream, nothing too tight. Office is casual. I run warm."></textarea>
+        <span class="saved" id="descSaved">saved</span>
+      </label>
+      <div class="card"><label>People whose style you'd copy: friends, creators, actors, brands. A link to a specific post helps most.</label>
+        <div class="refs" id="refs" style="margin-top:8px"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><button type="button" id="addRef">+ Add someone</button><span class="saved" id="refsSaved">saved</span></div>
+      </div>
+    </div>
+    <div id="profile"></div>
+    <div id="rounds"></div>
+  </section>
+
+  <section id="measure">
+    <div class="sec-head"><span class="kicker">Step 2 · Measure</span><h2>Measure what already fits</h2>
+      <p class="lede">Grab the tee or shirt and the jeans or trousers that fit you best (the ones you'd buy again). Lay each one flat on a table, smooth it without stretching, and measure straight across the front. Don't double anything. Everything saves as you type.</p></div>
+    <div class="measure card">
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="A tee laid flat with four measurements: A chest, armpit to armpit; B length, high shoulder to hem; C shoulder seam to seam; D sleeve, shoulder seam to cuff">
+          <path d="M105 30 Q150 52 195 30 L255 55 L285 115 L240 132 L225 105 L225 280 L75 280 L75 105 L60 132 L15 115 L45 55 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <g stroke="var(--accent)" stroke-width="2" fill="var(--accent)" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700">
+            <line x1="78" y1="125" x2="222" y2="125"/><text x="150" y="118" text-anchor="middle" stroke="none">A</text>
+            <line x1="118" y1="40" x2="118" y2="276"/><text x="126" y="200" stroke="none">B</text>
+            <line x1="50" y1="62" x2="250" y2="62" stroke-dasharray="4 4"/><text x="200" y="80" stroke="none">C</text>
+            <line x1="254" y1="60" x2="276" y2="112"/><text x="276" y="80" stroke="none">D</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h3>Top, laid flat</h3>
+        <div class="fields" style="margin-top:10px" data-group="top">
+          <label class="wide">Which shirt is this? <input data-k="garment" placeholder="e.g. Uniqlo U crew tee, size L"></label>
+          <label>A · Chest <input data-k="chest" inputmode="decimal"></label>
+          <label>B · Length <input data-k="length" inputmode="decimal"></label>
+          <label>C · Shoulder <input data-k="shoulder" inputmode="decimal"></label>
+          <label>D · Sleeve <input data-k="sleeve" inputmode="decimal"></label>
+        </div>
+        <ol class="howto">
+          <li><b>A</b> armpit seam to armpit seam, straight across.</li>
+          <li><b>B</b> from where the collar meets the shoulder, straight down to the hem.</li>
+          <li><b>C</b> shoulder seam to shoulder seam, across the back.</li>
+          <li><b>D</b> shoulder seam to the end of the sleeve.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="measure card" style="margin-top:14px">
+      <figure>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Trousers laid flat with five measurements: A waist, B front rise, C thigh, D inseam, E leg opening">
+          <path d="M80 20 L220 20 L245 285 L170 285 L150 120 L130 285 L55 285 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="80" y1="34" x2="220" y2="34" stroke="currentColor" stroke-width="1"/>
+          <g stroke="var(--accent)" stroke-width="2" fill="var(--accent)" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700">
+            <line x1="82" y1="26" x2="218" y2="26"/><text x="150" y="16" text-anchor="middle" stroke="none">A</text>
+            <line x1="150" y1="36" x2="150" y2="118"/><text x="156" y="80" stroke="none">B</text>
+            <line x1="68" y1="140" x2="146" y2="140"/><text x="100" y="134" stroke="none">C</text>
+            <line x1="147" y1="125" x2="133" y2="282" stroke-dasharray="4 4"/><text x="146" y="220" stroke="none">D</text>
+            <line x1="58" y1="276" x2="128" y2="276"/><text x="86" y="270" stroke="none">E</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h3>Bottoms, laid flat and buttoned</h3>
+        <div class="fields" style="margin-top:10px" data-group="bottom">
+          <label class="wide">Which pair is this? <input data-k="garment" placeholder="e.g. Levi's 501, 32x32"></label>
+          <label>A · Waist <input data-k="waist" inputmode="decimal"></label>
+          <label>B · Front rise <input data-k="rise" inputmode="decimal"></label>
+          <label>C · Thigh <input data-k="thigh" inputmode="decimal"></label>
+          <label>D · Inseam <input data-k="inseam" inputmode="decimal"></label>
+          <label>E · Leg opening <input data-k="opening" inputmode="decimal"></label>
+        </div>
+        <ol class="howto">
+          <li><b>A</b> across the top of the waistband.</li>
+          <li><b>B</b> crotch seam up to the top of the waistband, at the front.</li>
+          <li><b>C</b> 1 inch (2.5 cm) below the crotch, straight across one leg.</li>
+          <li><b>D</b> crotch seam down to the hem along the inside of the leg.</li>
+          <li><b>E</b> straight across the hem.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>You</h3>
+      <div class="fields" style="margin-top:10px" data-group="body">
+        <label>Height <input data-k="height"></label>
+        <label>Weight <input data-k="weight"></label>
+        <label>Shoe size <input data-k="shoe"></label>
+        <label>Chest, on body (optional) <input data-k="chest"></label>
+        <label>Waist, on body (optional) <input data-k="waist"></label>
+      </div>
+      <div class="fields" style="margin-top:10px" data-group="">
+        <label class="wide">Sizes you usually buy at brands you know <input data-k="usual" placeholder="e.g. L at Uniqlo, M at Zara, 32x32 Levi's"></label>
+        <label class="wide">Anything that never fits right? <input data-k="fit_problems" placeholder="e.g. big thighs, long arms, short torso"></label>
+      </div>
+      <p class="note" style="margin-top:10px">Units: <span id="units"></span>. <span class="saved" id="measSaved">saved</span></p>
+    </div>
+    <div class="rules" id="rules"></div>
+  </section>
+
+  <section id="closet">
+    <div class="sec-head"><span class="kicker">Step 3 · Closet</span><h2>What you own</h2>
+      <p class="lede" id="closetLede"></p></div>
+    <div class="filters" id="cfilters"></div>
+    <div class="filters sub" id="tfilters" hidden></div>
+    <div class="filters" id="sfilters"></div>
+    <div class="grid" id="items"></div>
+  </section>
+
+  <section id="outfits">
+    <div class="sec-head"><span class="kicker">Step 4 · Outfits</span><h2>What to wear</h2>
+      <p class="lede">Made from what you already own first. Pieces marked NEW are on the wishlist.</p></div>
+    <div class="looks" id="looks"></div>
+  </section>
+
+  <section id="wishlist">
+    <div class="sec-head"><span class="kicker">Step 5 · Wishlist</span><h2>Worth buying</h2>
+      <p class="lede">Only what fills a gap. Each size is checked against your measurements, and each card says why.</p></div>
+    <div id="wish"></div>
+  </section>
+
+  <footer class="note" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <span id="saveMode"></span>
+    <button type="button" id="copyAnswers" hidden>Copy my answers</button>
+  </footer>
+</div>
+<dialog id="lb"><figure style="margin:0"><img alt=""><figcaption></figcaption></figure></dialog>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS=["Tops","Layers","Outerwear","Bottoms","Shoes","Accessories"];
+const STATUS={core:"core",rotation:"rotation",check:"check fit",retire:"retire"};
+const TIERS={1:"Need now · fills a gap or replaces something that doesn't fit",2:"Next",3:"Nice to have",4:"Backups"};
+let W, canSave=false;
+const LS="capsuleAnswers";
+
+/* ---------- saving ---------- */
+// Page-editable keys only. The server enforces the same list.
+const EDITABLE=["style.description","style.references","style.votes","style.vote_notes","measurements"];
+const get=(o,p)=>p.split(".").reduce((a,k)=>a?.[k],o);
+const put=(o,p,v)=>{const ks=p.split(".");let a=o;ks.slice(0,-1).forEach(k=>a=a[k]??=({}));a[ks.at(-1)]=v};
+const timers={};
+function save(path,flag){
+  clearTimeout(timers[path]);
+  timers[path]=setTimeout(async()=>{
+    const value=get(W,path);
+    let ok=false;
+    if(canSave){try{const r=await fetch("api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path,value})});ok=r.ok}catch(e){}}
+    if(!ok){const a=JSON.parse(localStorage.getItem(LS)||"{}");a[path]=value;localStorage.setItem(LS,JSON.stringify(a));$("copyAnswers").hidden=false}
+    if(flag){const f=$(flag);f.classList.add("on");setTimeout(()=>f.classList.remove("on"),1200)}
+  },400);
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+  try{const r=await fetch("wardrobe.json",{cache:"no-store"});if(!r.ok)throw 0;W=await r.json()}
+  catch(e){$("loadErr").hidden=false;return}
+  try{const r=await fetch("api/ping");canSave=r.ok}catch(e){}
+  start();
+}
+$("pickFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;W=JSON.parse(await f.text());$("loadErr").hidden=true;start()});
+
+function start(){
+  W.person??={};W.style??={};W.measurements??={};W.closet??=[];W.outfits??=[];W.wishlist??=[];W.size_rules??=[];
+  const S=W.style;S.references??=[];S.votes??={};S.vote_notes??={};S.rounds??=[];
+  // Answers kept in this browser while no server was available.
+  const local=JSON.parse(localStorage.getItem(LS)||"{}");
+  for(const [p,v] of Object.entries(local)) if(EDITABLE.includes(p)) put(W,p,v);
+  if(Object.keys(local).length) $("copyAnswers").hidden=false;
+  $("saveMode").textContent=canSave?"Your answers save to wardrobe.json automatically.":"Not connected to the local server: answers are kept in this browser. Use “Copy my answers” and paste them to your agent.";
+  $("app").hidden=false;
+  renderAll();
+}
+$("copyAnswers").addEventListener("click",async()=>{
+  const out={};EDITABLE.forEach(p=>out[p]=get(W,p));
+  await navigator.clipboard.writeText("My capsule wardrobe answers:\n"+JSON.stringify(out,null,2));
+  $("copyAnswers").textContent="Copied";setTimeout(()=>$("copyAnswers").textContent="Copy my answers",1500);
+});
+
+function renderAll(){renderHeader();renderStyle();renderMeasure();renderCloset();renderLooks();renderWish()}
+
+/* ---------- header + progress ---------- */
+function progress(){
+  const S=W.style,M=W.measurements;
+  const boards=S.rounds.flatMap(r=>r.boards||[]);
+  const voted=boards.filter(b=>S.votes[b.id]).length;
+  return [
+    {id:"style",t:"Describe your style",p:"Your words and the people you like.",done:!!(S.description?.trim()&&S.references.length)},
+    {id:"style",t:"Vote on outfits",p:boards.length?`${voted} of ${boards.length} voted.`:"Your agent will add outfit boards here.",done:boards.length>0&&voted===boards.length&&!!S.profile?.confirmed},
+    {id:"measure",t:"Measure what fits",p:"One top and one pair of bottoms, laid flat.",done:!!(M.top?.chest&&M.bottom?.waist)},
+    {id:"closet",t:"Add your closet",p:`${W.closet.length} pieces so far.`,done:W.closet.length>=15},
+    {id:"outfits",t:"Outfits and wishlist",p:"Your agent builds these from the rest.",done:W.outfits.length>0}
+  ];
+}
+function renderHeader(){
+  const P=progress(), next=P.findIndex(s=>!s.done);
+  $("who").textContent=W.person.name?`${W.person.name}'s`:"Your";
+  $("lede").textContent=W.style.profile?.summary||"Five steps. Do them in order the first time; your agent fills in the rest from what you enter here.";
+  $("steps").innerHTML=P.map((s,i)=>`<a class="step card${s.done?" done":""}${i===next?" next":""}" href="#${s.id}"><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></a>`).join("");
+  const wl=W.wishlist.length;
+  $("stats").innerHTML=[[W.closet.length,"pieces"],[W.outfits.length,"outfits"],[wl,"on the wishlist"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+  const nav=[["style","Style"],["measure","Measure"],["closet","Closet",W.closet.length],["outfits","Outfits",W.outfits.length],["wishlist","Wishlist",wl]];
+  $("nav").innerHTML=nav.map(([id,l,n])=>`<a href="#${id}">${l}${n?`<b>${n}</b>`:""}</a>`).join("");
+}
+
+/* ---------- style ---------- */
+function renderStyle(){
+  const S=W.style;
+  $("desc").value=S.description||"";
+  renderRefs();
+  const P=S.profile;
+  $("profile").innerHTML=P?.summary?`<div class="card profile" style="margin-top:16px"><span class="kicker">${P.confirmed?"Your style profile":"Draft profile · tell your agent what's off"}</span><p style="margin-top:8px">${esc(P.summary)}</p><ul>${(P.likes||[]).map(x=>`<li>${esc(x)}</li>`).join("")}${(P.avoid||[]).map(x=>`<li class="no">no ${esc(x)}</li>`).join("")}</ul></div>`:"";
+  const rounds=[...S.rounds].reverse();
+  $("rounds").innerHTML=rounds.length?rounds.map(r=>{
+    const bs=r.boards||[],n=bs.filter(b=>S.votes[b.id]).length;
+    return `<div class="round-head"><div><h3>${esc(r.title||r.id)}</h3><p class="note">${esc(r.intro||"Tap 👍 🤷 👎 on each. Add a note only if one thing bugs you.")}</p></div><span class="kicker">${n}/${bs.length} voted</span></div>
+    <div class="boards">${bs.map(b=>{const v=S.votes[b.id]||"";return `<article class="board ${v}" data-id="${esc(b.id)}">
+      <div class="studio">${b.img?`<img src="${esc(b.img)}" alt="${esc(b.title)}" loading="lazy">`:esc(b.title)}</div>
+      <div class="body"><h3>${esc(b.title)}</h3>${b.pieces?.length?`<p class="pieces">${b.pieces.map(esc).join(" · ")}</p>`:""}
+      ${b.source?`<p class="note">${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.source)}</a>`:esc(b.source)}</p>`:""}
+      <div class="vote" role="group" aria-label="Vote">${[["up","👍","Like"],["meh","🤷","Not sure"],["down","👎","Not for me"]].map(([k,e,l])=>`<button type="button" data-v="${k}" aria-pressed="${v===k}" aria-label="${l}">${e}</button>`).join("")}</div>
+      <input placeholder="note (optional)" value="${esc(S.vote_notes[b.id]||"")}" aria-label="Note on ${esc(b.title)}">
+      </div></article>`}).join("")}</div>`}).join("")
+    :`<div class="empty" style="margin-top:16px"><h3>Outfit votes come next</h3><p class="note">Once you've described your style and added a few people, ask your agent for round 1. It puts about 16 outfits here for you to vote on.</p></div>`;
+}
+function renderRefs(){
+  const R=W.style.references;
+  $("refs").innerHTML=R.map((r,i)=>`<div class="ref" data-i="${i}"><input data-f="name" placeholder="name or @handle" value="${esc(r.name)}"><input data-f="url" placeholder="link" value="${esc(r.url)}"><input data-f="why" placeholder="what you like" value="${esc(r.why)}"><button type="button" data-del aria-label="Remove">✕</button></div>`).join("")||`<p class="note">Nobody yet.</p>`;
+}
+$("desc").addEventListener("input",e=>{W.style.description=e.target.value;save("style.description","descSaved")});
+$("addRef").addEventListener("click",()=>{W.style.references.push({name:"",url:"",why:""});renderRefs();$("refs").lastElementChild.querySelector("input").focus()});
+$("refs").addEventListener("input",e=>{const row=e.target.closest(".ref");if(!row)return;W.style.references[row.dataset.i][e.target.dataset.f]=e.target.value;save("style.references","refsSaved")});
+$("refs").addEventListener("click",e=>{if(!e.target.closest("[data-del]"))return;W.style.references.splice(e.target.closest(".ref").dataset.i,1);renderRefs();save("style.references","refsSaved");renderHeader()});
+$("rounds").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-v]");if(!b)return;
+  const card=b.closest(".board"),id=card.dataset.id,S=W.style;
+  S.votes[id]=S.votes[id]===b.dataset.v?undefined:b.dataset.v;
+  if(!S.votes[id])delete S.votes[id];
+  card.className="board "+(S.votes[id]||"");
+  card.querySelectorAll("button[data-v]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===S.votes[id])));
+  save("style.votes");
+  const rh=card.closest(".boards").previousElementSibling.querySelector(".kicker"),all=card.closest(".boards").querySelectorAll(".board");
+  rh.textContent=`${[...all].filter(x=>S.votes[x.dataset.id]).length}/${all.length} voted`;
+  renderHeader();
+});
+$("rounds").addEventListener("input",e=>{const card=e.target.closest(".board");if(!card||e.target.tagName!=="INPUT")return;const N=W.style.vote_notes;if(e.target.value)N[card.dataset.id]=e.target.value;else delete N[card.dataset.id];save("style.vote_notes")});
+
+/* ---------- measure ---------- */
+function renderMeasure(){
+  const M=W.measurements;
+  document.querySelectorAll("#measure .fields").forEach(g=>{
+    const grp=g.dataset.group;
+    g.querySelectorAll("input").forEach(i=>{i.value=(grp?M[grp]?.[i.dataset.k]:M[i.dataset.k])??""});
+  });
+  $("units").textContent=W.person.units==="cm"?"centimetres":"inches (tell your agent if you'd rather use cm)";
+  $("rules").innerHTML=W.size_rules.map(r=>`<div class="card"><b>${esc(r.what)} <span>${esc(r.size)}</span></b><p class="note" style="margin-top:6px">${esc(r.why)}</p></div>`).join("");
+}
+$("measure").addEventListener("input",e=>{
+  const i=e.target;if(!i.dataset.k)return;const grp=i.closest(".fields").dataset.group,M=W.measurements;
+  if(grp){M[grp]??={};M[grp][i.dataset.k]=i.value}else M[i.dataset.k]=i.value;
+  save("measurements","measSaved");renderHeader();
+});
+
+/* ---------- closet ---------- */
+const sel={c:"All",t:"all",s:"all"};
+const btn=(attr,k,label,n,on)=>`<button type="button" data-${attr}="${esc(k)}" aria-pressed="${on}">${esc(label)}<b>${n}</b></button>`;
+function renderCloset(){
+  const C=W.closet;
+  const unk=C.filter(x=>!x.size||x.size==="?").length;
+  $("closetLede").innerHTML=C.length?`${C.length} pieces.${unk?` <span class="warn">${unk} still need a size.</span>`:""}`:"Nothing here yet.";
+  const cats=["All",...CATS.filter(c=>C.some(x=>x.cat===c)),...new Set(C.map(x=>x.cat).filter(c=>!CATS.includes(c)))];
+  $("cfilters").innerHTML=C.length?cats.map(c=>btn("c",c,c,c==="All"?C.length:C.filter(x=>x.cat===c).length,sel.c===c)).join(""):"";
+  $("sfilters").innerHTML=C.length?[["all","Any status"],...Object.entries(STATUS)].filter(([k])=>k==="all"||C.some(x=>x.status===k)).map(([k,l])=>btn("s",k,l,k==="all"?C.length:C.filter(x=>x.status===k).length,sel.s===k)).join(""):"";
+  renderSub();renderItems();
+}
+function renderSub(){
+  const el=$("tfilters"),inCat=W.closet.filter(x=>x.cat===sel.c);
+  const types=[...new Set(inCat.map(x=>x.type).filter(Boolean))];
+  el.hidden=sel.c==="All"||types.length<2;
+  el.setAttribute("aria-label",`Filter ${sel.c} by kind`);
+  el.innerHTML=el.hidden?"":[["all","All "+sel.c.toLowerCase()],...types.map(t=>[t,t])].map(([k,l])=>btn("t",k,l,k==="all"?inCat.length:inCat.filter(x=>x.type===k).length,sel.t===k)).join("");
+}
+function renderItems(){
+  const C=W.closet;
+  if(!C.length){$("items").innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>Add your clothes</h3><p>Send your agent any mix of these, in batches:</p><ol>
+    <li><b>Product links</b> for things you bought online. Best option: you get the official photo and size chart.</li>
+    <li><b>Order emails or screenshots</b> of your order history.</li>
+    <li><b>Photos</b> for everything else: one item per photo, flat on a plain floor or bed, from straight above, in daylight, no flash.</li></ol>
+    <p class="note">Say the size with each one if you know it. Your agent will ask for any it can't find.</p></div>`;return}
+  const list=C.filter(x=>(sel.c==="All"||x.cat===sel.c)&&(sel.t==="all"||x.type===sel.t)&&(sel.s==="all"||x.status===sel.s));
+  $("items").innerHTML=list.map(x=>{const unk=!x.size||x.size==="?";return `<article class="item">
+    <div class="studio">${x.img?`<img src="${esc(x.img)}" alt="${esc(x.brand+" "+x.name)}" loading="lazy">`:esc(x.name)}</div>
+    <div class="body"><span class="brand">${x.color?`<i class="sw" style="background:${esc(x.color)}"></i>`:""}${esc(x.brand)}</span><h3>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</h3>
+    ${x.note?`<p class="note">${esc(x.note)}</p>`:""}
+    <div class="tags"><span class="tag${unk?" unk":""}">${unk?"size ?":esc(x.size)}</span>${x.status&&x.status!=="core"?`<span class="tag ${esc(x.status)}">${esc(STATUS[x.status]||x.status)}</span>`:""}${x.type?`<span class="tag" style="background:none;border:1px solid var(--line)">${esc(x.type)}</span>`:""}</div></div></article>`}).join("")||`<p class="note">Nothing matches these filters.</p>`;
+}
+function press(el,b){el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))}
+$("cfilters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;press($("cfilters"),b);sel.c=b.dataset.c;sel.t="all";renderSub();renderItems()});
+$("tfilters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;press($("tfilters"),b);sel.t=b.dataset.t;renderItems()});
+$("sfilters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;press($("sfilters"),b);sel.s=b.dataset.s;renderItems()});
+
+/* ---------- outfits ---------- */
+function piece(ref){
+  if(ref.startsWith("wish:")){const w=W.wishlist.find(x=>x.id===ref.slice(5));return w&&{img:w.img,label:`${w.brand} ${w.name}`,isNew:true}}
+  const c=W.closet.find(x=>x.id===ref);return c&&{img:c.img,label:`${c.brand} ${c.name}`};
+}
+function renderLooks(){
+  $("looks").innerHTML=W.outfits.length?W.outfits.map((o,i)=>`<article class="look card"><div><span class="kicker">${String(i+1).padStart(2,"0")}</span> <h3 style="display:inline">${esc(o.name)}</h3>${o.line?`<p class="note">${esc(o.line)}</p>`:""}</div>
+    <div class="look-row">${(o.items||[]).map(r=>{const p=piece(r);return p?`<div class="tile${p.isNew?" new":""}"><div class="studio">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.label)}" loading="lazy">`:esc(p.label)}</div><span>${esc(p.label)}</span></div>`:`<div class="tile"><div class="studio warn">missing: ${esc(r)}</div></div>`}).join("")}</div>
+    ${o.notes?.length?`<ul>${o.notes.map(n=>`<li>${esc(n.text)}${n.source?` <span class="kicker" style="letter-spacing:.04em">· ${esc(n.source)}</span>`:""}</li>`).join("")}</ul>`:""}</article>`).join("")
+    :`<div class="empty"><h3>Outfits come after your closet</h3><p class="note">Once your style is confirmed and most of your clothes are in, your agent makes outfits from what you own, before suggesting anything new.</p></div>`;
+}
+
+/* ---------- wishlist ---------- */
+function renderWish(){
+  const L=W.wishlist;
+  if(!L.length){$("wish").innerHTML=`<div class="empty"><h3>Nothing to buy yet</h3><p class="note">The wishlist stays short on purpose: only pieces that fill a gap in your outfits, each sized against your measurements.</p></div>`;return}
+  const tiers=[...new Set(L.map(x=>x.tier||3))].sort();
+  $("wish").innerHTML=tiers.map(t=>`<div class="tier"><h3>${esc(TIERS[t]||"Tier "+t)}</h3><div class="wishes">${L.filter(x=>(x.tier||3)===t).map(w=>`<article class="card wish">
+    <div class="studio">${w.img?`<img src="${esc(w.img)}" alt="${esc(w.brand+" "+w.name)}" loading="lazy">`:esc(w.name)}</div>
+    <div class="body"><span class="kicker">${esc(w.brand)}<span class="by">${w.by==="you"?"you":"suggested"}</span></span><h3>${w.url?`<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.name)}</a>`:esc(w.name)}</h3>
+    ${w.price?`<p style="font-family:var(--mono);font-weight:600">${esc(w.price)}</p>`:""}
+    ${w.size?`<p class="size">Size <b>${esc(w.size)}</b>${w.size_why?` · <span class="note">${esc(w.size_why)}</span>`:""}</p>`:""}
+    ${w.why?`<p class="note">${esc(w.why)}</p>`:""}${w.fabric?`<p class="note">${esc(w.fabric)}</p>`:""}</div></article>`).join("")}</div></div>`).join("");
+}
+
+/* ---------- lightbox ---------- */
+const lb=$("lb");
+document.addEventListener("click",e=>{const i=e.target.closest(".studio img");if(!i)return;lb.querySelector("img").src=i.src;lb.querySelector("figcaption").textContent=i.alt;lb.showModal()});
+lb.addEventListener("click",()=>lb.close());
+
+boot();
+</script>
+</body>
+</html>
