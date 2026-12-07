@@ -363,7 +363,7 @@ function renderStyle(){
   $("rounds").innerHTML=rounds.length?rounds.map(r=>{
     const bs=r.boards||[],n=bs.filter(b=>S.votes[b.id]).length;
     return `<div class="round-head"><div><h3>${esc(r.title||r.id)}</h3><p class="note">${esc(r.intro||"Tap 👍 🤷 👎 on each. Add a note only if one thing bugs you.")}</p></div><span class="kicker">${n}/${bs.length} voted</span></div>
-    <div class="boards">${bs.map(b=>{const v=S.votes[b.id]||"";return `<article class="board ${v}" data-id="${esc(b.id)}">
+    <div class="boards">${bs.map(b=>{const v=["up","meh","down"].includes(S.votes[b.id])?S.votes[b.id]:"";return `<article class="board ${v}" data-id="${esc(b.id)}">
       <div class="studio">${b.img?`<img src="${esc(b.img)}" alt="${esc(b.title)}" loading="lazy">`:esc(b.title)}</div>
       <div class="body"><h3>${esc(b.title)}</h3>${b.pieces?.length?`<p class="pieces">${b.pieces.map(esc).join(" · ")}</p>`:""}
       ${b.source?`<p class="note">${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.source)}</a>`:esc(b.source)}</p>`:""}

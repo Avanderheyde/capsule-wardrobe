@@ -11,6 +11,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
 
 EDITABLE = {"style.description", "style.references", "style.votes", "style.vote_notes", "measurements"}
+VOTES = {"up", "meh", "down"}
 LOCK = threading.Lock()
 APP_PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "app", "index.html")
 
@@ -40,7 +41,20 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def local_hosts(self):
+        port = self.server.server_address[1]
+        return {f"127.0.0.1:{port}", f"localhost:{port}"}
+
+    def from_elsewhere(self):
+        """Refuse requests not addressed to this server by its local name (blocks DNS rebinding)."""
+        if self.headers.get("Host", "") not in self.local_hosts():
+            self.reply(403, {"error": "forbidden host"})
+            return True
+        return False
+
     def do_GET(self):
+        if self.from_elsewhere():
+            return
         route = self.path.split("?")[0]
         if route == "/api/ping":
             return self.reply(200, {"ok": True})
@@ -57,6 +71,15 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.path.split("?")[0] != "/api/save":
             return self.reply(404, {"error": "not found"})
+        if self.from_elsewhere():
+            return
+        # Other websites open in the same browser can send POSTs here. Only the page itself
+        # (same origin) may save, and only as JSON, which a cross-site form can't send.
+        origin = self.headers.get("Origin")
+        if origin is not None and origin.removeprefix("http://") not in self.local_hosts():
+            return self.reply(403, {"error": "forbidden origin"})
+        if self.headers.get("Content-Type", "").split(";")[0].strip() != "application/json":
+            return self.reply(415, {"error": "send application/json"})
         try:
             n = int(self.headers.get("Content-Length", 0))
             if n > 2_000_000:
@@ -67,6 +90,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.reply(400, {"error": "bad request"})
         if path not in EDITABLE:
             return self.reply(403, {"error": f"{path} is not editable from the page"})
+        if path == "style.votes" and not (isinstance(value, dict) and all(v in VOTES for v in value.values())):
+            return self.reply(400, {"error": "votes must be up, meh or down"})
         target = os.path.join(self.directory, "wardrobe.json")
         with LOCK:
             with open(target, encoding="utf-8") as f:
